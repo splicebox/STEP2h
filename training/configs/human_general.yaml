@@ -1,0 +1,68 @@
+AR:
+- 1
+- 1
+- 1
+- 1
+- 4
+- 4
+- 4
+- 4
+- 10
+- 10
+- 10
+- 10
+- 25
+- 25
+- 25
+- 25
+L: 64
+W:
+- 11
+- 11
+- 11
+- 11
+- 11
+- 11
+- 11
+- 11
+- 21
+- 21
+- 21
+- 21
+- 41
+- 41
+- 41
+- 41
+datasets:
+- train
+- val
+- test
+- test2
+initial_batch_size: 128
+initial_learning_rate: 0.0001
+initial_num_workers: 12
+loss:
+  exon:
+    alpha_by_label:
+      '5': 0.7
+      '6': 0.8
+      '7': 0.8
+    alpha_negative: 0.2
+    gamma: 2.0
+    reduction: mean
+    type: focal
+  splice_site:
+    alpha:
+    - 0.2
+    - 0.8
+    - 0.8
+    gamma: 2.0
+    reduction: mean
+    type: focal
+num_epochs: 150
+pin_memory: true
+random_seed: 42
+saving_tensor: false
+smooth_factor: 2
+subset_size: null
+weight_decay: 0.1
