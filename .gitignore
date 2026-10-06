@@ -4,3 +4,14 @@ __pycache__/
 build/
 dist/
 predictions/
+demo/.run_demo.*/
+# pixi environments
+.pixi/*
+!.pixi/config.toml
+pixi.toml
+pixi.lock
+.gitattributes
+# virtualenv
+.venv/
+# working docs (local notes, not part of the project)
+work_docs/

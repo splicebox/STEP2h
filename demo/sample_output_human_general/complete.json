@@ -1,0 +1,17 @@
+{
+  "model": "human_general",
+  "records": 4,
+  "parts": [
+    {
+      "file": "batch_00000.npz",
+      "records": 4
+    }
+  ],
+  "input_nt": 15000,
+  "output_nt": 5000,
+  "splice_channels": [
+    "background",
+    "donor",
+    "acceptor"
+  ]
+}
