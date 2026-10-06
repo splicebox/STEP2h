@@ -28,6 +28,17 @@ python -m pip install -e .
 python -m unittest discover -s tests -v
 ```
 
+## Demo
+
+To check an installation against the bundled hg38 sample windows, run:
+
+```bash
+bash demo/run_demo.sh
+```
+
+See [demo/README.md](demo/README.md) for GPU use, the windows, and how
+to read the output.
+
 ## Predict windows
 
 Each FASTA record must be exactly 15,000 nucleotides. Predictions cover
@@ -41,10 +52,17 @@ step2h-predict --model human_Alu --fasta windows.fa \
 ```
 
 Use `--device cpu` for CPU inference. The output directory must not
-already exist. Each compressed NPZ contains `names`, `exon`, and
-`splice_site` arrays. The splice channels are background, donor, and
-acceptor, in that order. `complete.json` is written after all records
-have been processed.
+already exist. `complete.json` is written after all records have been
+processed. Each compressed NPZ contains:
+
+| Array | Shape | Dtype | Description |
+|---|---|---|---|
+| `names` | `(N,)` | str | FASTA record IDs |
+| `exon` | `(N, 5000)` | float32 | Per-position exon probability (sigmoid, 0–1) |
+| `splice_site` | `(N, 5000, 3)` | float32 | Per-position splice class probabilities (softmax); channels are background, donor, acceptor |
+
+A position with `exon > 0.5` is predicted exonic. The splice-site
+channels sum to 1.0 at every position.
 
 The Python API accepts a list of 15-kb sequences:
 
