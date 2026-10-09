@@ -50,6 +50,23 @@ class InferenceTest(unittest.TestCase):
                     for task in ('exon', 'splice_site'):
                         np.testing.assert_allclose(data[task], expected[task], atol=2e-5, rtol=2e-5)
 
+    def test_failed_run_removes_only_its_own_output_directory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source, output = Path(tmp)/'windows.fa', Path(tmp)/'calls'
+            source.write_text(f">good\n{'ACGT' * 3750}\n>short\nACGT\n")
+            command = [sys.executable, '-m', 'step2h.predict', '--model', 'mouse_SINE',
+                       '--fasta', str(source), '--output', str(output), '--batch-size', '1']
+            failed = subprocess.run(command, capture_output=True, text=True)
+            self.assertNotEqual(failed.returncode, 0)
+            self.assertIn('short: expected 15,000 nt, got 4', failed.stderr)
+            self.assertFalse(output.exists())
+            output.mkdir()
+            (output/'keep.txt').write_text('existing')
+            refused = subprocess.run(command, capture_output=True, text=True)
+            self.assertNotEqual(refused.returncode, 0)
+            self.assertIn(f'--output already exists: {output}', refused.stderr)
+            self.assertEqual((output/'keep.txt').read_text(), 'existing')
+
 
 if __name__ == '__main__':
     unittest.main()

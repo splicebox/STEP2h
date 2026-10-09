@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import shutil
 from pathlib import Path
 
 import numpy as np
@@ -21,7 +22,18 @@ def main():
     args = parser.parse_args()
     if args.batch_size < 1:
         parser.error('--batch-size must be positive')
+    if args.output.exists():
+        parser.error(f'--output already exists: {args.output}')
     args.output.mkdir(parents=True, exist_ok=False)
+    try:
+        run(args)
+    except BaseException:
+        # This run created the directory; remove it so the path can be reused.
+        shutil.rmtree(args.output, ignore_errors=True)
+        raise
+
+
+def run(args):
     torch.set_num_threads(4)
     model = load_model(args.model, args.device)
     batch, names, parts, total = [], [], [], 0
