@@ -19,3 +19,9 @@ and test sets and are not a controlled cross-species comparison.
 The figures can be regenerated with `python docs/plot_segment_radar.py
 --output-dir OUTPUT_DIR` after installing NumPy and Matplotlib. The
 output directory must not already exist.
+
+The package includes the [block chainer and relaxed overlap counter](../step2h/postprocess.py).
+See the [benchmark protocol](postprocessing.md) for the exact threshold,
+joining, matching, and normalization rules and the inputs needed to
+reproduce these tables. The overlap benchmark allows merged or inexact
+boundaries; its scores do not measure exact exon recovery.

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "step2h"
-version = "0.1.0"
+version = "0.2.0"
 description = "Two-stage exon and splice-site prediction for human and mouse"
 requires-python = ">=3.10"
 dependencies = ["torch>=2.1", "numpy", "biopython"]
@@ -14,6 +14,7 @@ training = ["pandas", "PyYAML", "h5py", "scikit-learn"]
 
 [project.scripts]
 step2h-predict = "step2h.predict:main"
+step2h-predict-sequence = "step2h.predict_sequence:main"
 
 [tool.setuptools.packages.find]
 include = ["step2h*"]

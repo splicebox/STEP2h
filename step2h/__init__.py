@@ -33,6 +33,8 @@ def predict_windows(model, sequences):
 
     Splice channel order is background, donor, acceptor. Non-ACGT symbols
     encode as zeros. Inputs are not automatically reverse-complemented.
+    For an exon [s,e) in input orientation, the acceptor spans [s-2,s)
+    and donor [e,e+2). Output index i corresponds to input index 5000+i.
     """
     if not sequences or any(len(s) != 15000 for s in sequences):
         raise ValueError('Provide one or more DNA windows of exactly 15,000 nt')

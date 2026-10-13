@@ -20,6 +20,10 @@ Each example has four lines: coordinate metadata, a 15,000-nt DNA sequence,
 5,000 exon labels, and 5,000 splice labels. Model training splice labels
 are 0=background, 1=acceptor, 2=donor; the inference API explicitly swaps
 the last two channels to match the benchmarking output convention.
+The labels span the two intronic bases immediately upstream (acceptor,
+usually AG) or downstream (donor, usually GT) of each exon in transcript
+orientation. Minus-strand gene sequences were reverse-complemented and
+their exon coordinates remapped before the training windows were made.
 
 Example launch after preparing the documented datasets:
 
@@ -32,8 +36,17 @@ python -m torch.distributed.run --standalone --nproc_per_node=1 \
   --replay-ratio 0.3 --finetune-last-n-layers -1 --run-id mouse_SINE
 ```
 
-For the September mouse experiments, use chromosome 2 for validation, chromosomes 1/19 for testing, and
-the remaining represented chromosomes for training. Select the earliest
+The chromosome partitions are:
+
+| Experiment | Validation | Test | Training |
+|---|---|---|---|
+| Human | chr22 | chr1, chr21 | Other represented chromosomes |
+| Mouse September Stage 1 and all-14 Stage 2 | 2 | 1, 19 | Other represented chromosomes |
+
+None of the six released experiments enabled exon smoothness regularization.
+The trainer defaults `smooth_reg` to false when the setting is absent.
+Enabling it affects a new training run; it does not modify an exported
+checkpoint. Select the earliest
 epoch attaining maximal validation exon MCC, not a test-selected epoch.
 Checkpoints in this release omit optimizer state; use `--pretrained`, not
 `--resume`. Reproducing source-data preparation requires the study inputs

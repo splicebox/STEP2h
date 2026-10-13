@@ -22,3 +22,7 @@ test sets, so panel shapes should not be interpreted as a controlled
 human-versus-mouse comparison. Normalized precision and PR-AUC account
 for the difference between the TE-target and reference class-imbalance
 ratios; raw recall is unchanged.
+
+The fixed-window API places splice scores on two intronic bases. See
+[splice positions and collapse rules](postprocessing.md) for the difference
+between raw head probabilities and derived single-base candidate scores.

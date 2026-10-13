@@ -46,6 +46,11 @@ already exist. Each compressed NPZ contains `names`, `exon`, and
 acceptor, in that order. `complete.json` is written after all records
 have been processed.
 
+Splice scores label the two intronic bases at a boundary. For an exon
+`[s,e)` in transcript-oriented input, acceptor scores occupy `[s-2,s)`
+and donor scores `[e,e+2)`. Output index `i` maps to input index `5000+i`.
+See [post-processing and coordinate conventions](docs/postprocessing.md).
+
 Python usage:
 
 ```python
@@ -62,7 +67,16 @@ evaluation helpers, and configuration snapshots. See its README for
 expected training inputs. Raw RNA-seq reads and derived training frames
 are not bundled with the package.
 
-The included command predicts fixed windows. It does not tile whole
-genomes or chain exon blocks. Model weights contain parameter and buffer
+Use `step2h-predict-sequence` to tile a longer FASTA record, run both
+strands, and export candidate blocks and splice sites:
+
+```bash
+step2h-predict-sequence --model human_Alu --fasta regions.fa \
+  --output predictions/regions --device cpu --save-scores
+```
+
+See [long-sequence outputs](docs/long_sequence_prediction.md) and
+[model limitations](docs/model_use.md) before interpreting candidate calls.
+Model weights contain parameter and buffer
 tensors, without optimizer state; they support inference and new
 fine-tuning, but cannot resume the original optimizer trajectory.

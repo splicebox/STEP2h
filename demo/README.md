@@ -67,6 +67,11 @@ In these outputs the donor probability peaks on the two intronic bases
 that follow an exon (GT) and the acceptor probability on the two intronic
 bases that precede it (AG).
 
+For a half-open exon `[s,e)` in the oriented input, these intervals are
+`[e,e+2)` for donor and `[s-2,s)` for acceptor. The raw arrays have two-base
+labels; the [post-processing module](../docs/postprocessing.md) also exposes
+the historical single-base collapse and explains its score renormalization.
+
 ## What to expect
 
 With a threshold of 0.5, `human_general` reports every annotated splice
@@ -89,3 +94,27 @@ peak acceptor and donor probabilities at its splice sites:
 Orientation matters: if `ACTB_chr7` is given to `human_general` in genomic
 plus-strand orientation instead of reverse-complemented, no position
 exceeds 0.5 for exon, donor, or acceptor.
+
+## Exon blocks
+
+On GAPDH, `human_general` produces 208 connected runs above 0.5; 12 of
+these runs have length >=20 nt. The published 150-distance chainer gives
+three blocks. Chaining reduces fragments but can join exons across short
+introns, so the blocks do not correspond one-to-one with the nine annotated
+exons. Use the raw splice signals and [model limitations](../docs/model_use.md)
+when interpreting them.
+
+To apply the benchmark post-processing to saved scores:
+
+```python
+import numpy as np
+from step2h.postprocess import exon_blocks
+
+with np.load("demo/sample_output_human_general/batch_00000.npz") as data:
+    gapdh = data["exon"][0]
+    blocks = exon_blocks(gapdh, inclusive=True)
+```
+
+These intervals refer to the scored 5-kb region. The segment benchmark
+uses `>=0.5`; the genome-scan rule uses `>0.5`. All example parameters are
+the recorded parameters, rather than thresholds fitted to the demo.
